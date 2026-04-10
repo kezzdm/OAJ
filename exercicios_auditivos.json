@@ -1,0 +1,966 @@
+{
+  "Armageddon": {
+    "Flauta": [
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Flauta?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 11
+      }
+    ],
+    "Clarinete": [
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Clarinete?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 4
+      }
+    ],
+    "Violino 1": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 1 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "whole",
+        "correct_figure_name": "Semibreve",
+        "note_sequence": [
+          "whole",
+          "quarter",
+          "eighth",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 1",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "whole"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violino 1?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 27
+      }
+    ],
+    "Violino 2": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 2 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "whole",
+        "correct_figure_name": "Semibreve",
+        "note_sequence": [
+          "whole",
+          "half",
+          "half",
+          "half"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 2",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "whole"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ],
+    "Viola": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Viola - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "whole",
+        "correct_figure_name": "Semibreve",
+        "note_sequence": [
+          "whole",
+          "half",
+          "half",
+          "half"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Viola",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "whole"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ],
+    "Violoncelo": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violoncelo - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "whole",
+        "correct_figure_name": "Semibreve",
+        "note_sequence": [
+          "whole",
+          "quarter",
+          "eighth",
+          "quarter"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violoncelo",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "whole"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ]
+  },
+  "Castelo Forte": {
+    "Flauta": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Flauta - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "note_sequence": [
+          "sixteenth",
+          "sixteenth",
+          "whole",
+          "whole"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Flauta",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "sixteenth",
+          "sixteenth",
+          "eighth",
+          "half"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Flauta?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 6
+      }
+    ],
+    "Clarinete": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Clarinete - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "note_sequence": [
+          "sixteenth",
+          "sixteenth",
+          "whole",
+          "whole"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Clarinete",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "sixteenth",
+          "sixteenth",
+          "eighth",
+          "half"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Clarinete?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 6
+      }
+    ],
+    "Sax Alto": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Sax Alto - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "eighth",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      }
+    ],
+    "Sax Tenor": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Sax Tenor - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "eighth",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "Fairest Lord Jesus": {
+    "Violino 1": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 1 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "note_sequence": [
+          "sixteenth",
+          "sixteenth",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 1",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "sixteenth",
+          "sixteenth",
+          "sixteenth",
+          "sixteenth",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violino 1?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 106
+      }
+    ],
+    "Violino 2": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 2 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "eighth",
+        "correct_figure_name": "Colcheia",
+        "note_sequence": [
+          "eighth",
+          "eighth",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 2",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violino 2?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 22
+      }
+    ],
+    "Viola": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Viola - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "eighth",
+        "correct_figure_name": "Colcheia",
+        "note_sequence": [
+          "eighth",
+          "eighth",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Viola",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Viola?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 22
+      }
+    ],
+    "Violoncelo": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violoncelo - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "eighth",
+        "correct_figure_name": "Colcheia",
+        "note_sequence": [
+          "eighth",
+          "eighth",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violoncelo",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth",
+          "eighth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violoncelo?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 22
+      }
+    ]
+  },
+  "The Holy City": {
+    "Flauta": [
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Flauta?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 7
+      }
+    ],
+    "Clarinete": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Clarinete - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      }
+    ],
+    "Sax Alto": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Sax Alto - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Sax Alto?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 2
+      }
+    ],
+    "Sax Tenor": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Sax Tenor - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      }
+    ],
+    "Trompete": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Trompete - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      }
+    ],
+    "Violino 1": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 1 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "quarter"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 1",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "quarter"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ],
+    "Violino 2": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 2 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "quarter"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 2",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "quarter"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ],
+    "Viola": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Viola - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "quarter",
+        "correct_figure_name": "Semínima",
+        "note_sequence": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "quarter"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Viola",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "quarter",
+          "quarter",
+          "quarter",
+          "quarter"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ],
+    "Violoncelo": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violoncelo - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "eighth",
+          "half",
+          "eighth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violoncelo",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "eighth",
+          "eighth",
+          "quarter"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      }
+    ]
+  },
+  "O Lírio Ressurgiu": {
+    "Sax Alto": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Sax Alto - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "half",
+          "half",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Sax Alto",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "half"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Sax Alto?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 14
+      }
+    ],
+    "Sax Tenor": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Sax Tenor - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "half",
+          "half",
+          "half"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Sax Tenor",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "half",
+          "half",
+          "half"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Sax Tenor?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 18
+      }
+    ],
+    "Trompete": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Trompete - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "quarter",
+          "half",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Trompete",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "quarter",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Trompete?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 11
+      }
+    ],
+    "Violino 1": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 1 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "quarter",
+          "half",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 1",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "quarter",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violino 1?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 8
+      }
+    ],
+    "Violino 2": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violino 2 - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "quarter",
+          "half",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violino 2",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "quarter",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violino 2?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 8
+      }
+    ],
+    "Viola": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Viola - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "quarter",
+          "half",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Viola",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "quarter",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Viola?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 8
+      }
+    ],
+    "Violoncelo": [
+      {
+        "type": "identify_figure",
+        "description": "Escuta do início de Violoncelo - primeiras notas",
+        "audio_description": "Som de uma semínima seguida de colcheia",
+        "correct_figure": "half",
+        "correct_figure_name": "Mínima",
+        "note_sequence": [
+          "half",
+          "quarter",
+          "half",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "measures_involved": [
+          1,
+          2
+        ]
+      },
+      {
+        "type": "rhythm_pattern",
+        "description": "Padrão rítmico do compasso 1 de Violoncelo",
+        "audio_description": "Padrão rítmico: como é executado o primeiro compasso",
+        "correct_pattern": [
+          "half",
+          "quarter",
+          "sixteenth",
+          "sixteenth"
+        ],
+        "bpm": 120,
+        "time_signature": "4/4"
+      },
+      {
+        "type": "fastest_figure",
+        "description": "Qual é a figura MAIS RÁPIDA em Violoncelo?",
+        "audio_description": "Toque rápido - identifique qual é a figura mais rápida",
+        "correct_figure": "sixteenth",
+        "correct_figure_name": "Semicolcheia",
+        "appears_count": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OAJ Ritmo Challenge - Exercícios Auditivos</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary: #8B3A3A;
+            --gold: #d4a574;
+            --cream: #f5f1e8;
+            --beige: #ede5d9;
+        }
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--beige) 100%);
+            min-height: 100vh;
+        }
+        .screen { padding: 2rem; min-height: 100vh; display: none; }
+        .screen.active { display: block; }
+        .container { max-width: 900px; margin: 0 auto; }
+        .header { text-align: center; margin-bottom: 2rem; }
+        .header h1 { font-size: 32px; font-weight: 400; color: var(--primary); letter-spacing: 1px; }
+        .header p { font-size: 14px; color: var(--primary); opacity: 0.7; }
+        .logo { font-size: 48px; font-weight: 300; color: var(--primary); letter-spacing: 2px; font-style: italic; margin-bottom: 0.5rem; }
+        .logo-sub { font-size: 12px; letter-spacing: 1px; color: var(--primary); opacity: 0.7; text-transform: uppercase; }
+        input, select { width: 100%; padding: 1rem; border: 1.5px solid var(--primary); border-radius: 4px; font-size: 16px; font-family: Georgia; background: white; color: var(--primary); margin-bottom: 1.5rem; }
+        button { padding: 1rem; border-radius: 4px; border: 1.5px solid var(--primary); background: transparent; cursor: pointer; font-size: 14px; font-weight: 600; letter-spacing: 1px; color: var(--primary); text-transform: uppercase; transition: all 0.3s; font-family: Georgia; }
+        button:hover { background: var(--primary); color: white; }
+        button.primary { background: var(--primary); color: white; }
+        button.primary:hover { opacity: 0.9; }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .card { background: white; border: 2px solid var(--primary); border-radius: 4px; padding: 2rem; margin-bottom: 1.5rem; cursor: pointer; transition: all 0.3s; }
+        .card:hover { background: var(--cream); }
+        .question { font-size: 20px; font-weight: 400; color: var(--primary); margin-bottom: 2rem; line-height: 1.6; }
+        .option { display: block; width: 100%; text-align: left; padding: 1.25rem; margin-bottom: 1rem; background: white; border: 1.5px solid var(--primary); border-radius: 4px; cursor: pointer; font-size: 16px; color: var(--primary); font-family: Georgia; transition: all 0.3s; }
+        .option.correct { background: #e8f5e9; border-color: #4caf50; color: #2e7d32; }
+        .option.wrong { background: #ffebee; border-color: #f44336; color: #c62828; }
+        .progress { width: 100%; height: 3px; background: var(--primary); border-radius: 2px; margin-bottom: 1.5rem; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--gold); transition: width 0.3s; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1.5px solid var(--primary); }
+        .top-bar h1 { font-size: 18px; font-weight: 400; color: var(--primary); margin: 0; }
+        .top-bar p { font-size: 13px; color: var(--primary); opacity: 0.6; margin: 0.25rem 0 0 0; }
+        .full-width { width: 100%; }
+        .welcome-content { display: flex; flex-direction: column; justify-content: center; min-height: 100vh; }
+        .divider { height: 1px; background: var(--primary); opacity: 0.2; margin: 2rem 0; }
+        .info-box { background: #e3f2fd; border-left: 4px solid #2196f3; padding: 1rem; margin-bottom: 1.5rem; border-radius: 2px; }
+        .info-box p { color: #1565c0; font-size: 14px; margin: 0; line-height: 1.6; }
+        .audio-player { background: #f9f9f9; border: 2px solid var(--primary); border-radius: 4px; padding: 1.5rem; margin-bottom: 1.5rem; text-align: center; }
+        .play-button { font-size: 18px; padding: 1.25rem 2rem; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; margin-bottom: 1rem; font-weight: 600; }
+        .play-button:hover { opacity: 0.9; }
+        .play-button:disabled { opacity: 0.5; }
+        .staff-visualization { background: white; border: 1px solid #ddd; border-radius: 4px; padding: 1rem; margin-bottom: 1.5rem; }
+        .staff-title { font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; }
+        .rhythm-visual { display: flex; gap: 10px; flex-wrap: wrap; padding: 1rem; background: #f5f5f5; border-radius: 4px; }
+        .note-block { padding: 0.75rem 1rem; background: var(--primary); color: white; border-radius: 4px; font-weight: 600; font-size: 13px; }
+        .rest-block { padding: 0.75rem 1rem; background: #ccc; color: #666; border-radius: 4px; font-weight: 600; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <!-- WELCOME SCREEN -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="container welcome-content">
+            <div style="text-align: center; margin-bottom: 3rem;">
+                <div class="logo">OAJ</div>
+                <div class="logo-sub">Orquestra Adventista de Jequié</div>
+            </div>
+            <div class="header" style="margin-bottom: 3rem;">
+                <h1>Ritmo Challenge</h1>
+                <p>Aprenda a ler e identificar figuras rítmicas ouvindo!</p>
+            </div>
+            <div class="card" style="margin-bottom: 0;">
+                <div class="info-box">
+                    <p>🎵 <strong>COMO FUNCIONA:</strong> Você ouvirá trechos reais da sua partitura e precisa identificar quais figuras rítmicas está tocando. Isso ajuda a conectar o que você LÊ na partitura com o que você TOCA!</p>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; text-transform: uppercase;">Seu Nome</label>
+                    <input type="text" id="playerName" placeholder="Digite seu nome">
+                </div>
+                <div style="margin-bottom: 2rem;">
+                    <label style="display: block; font-size: 13px; font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; text-transform: uppercase;">Seu Instrumento</label>
+                    <select id="instrument">
+                        <option value="">Selecione</option>
+                        <option value="Flauta">🪈 Flauta</option>
+                        <option value="Clarinete">🎺 Clarinete</option>
+                        <option value="Sax Alto">🎷 Sax Alto</option>
+                        <option value="Sax Tenor">🎷 Sax Tenor</option>
+                        <option value="Trompete">🎺 Trompete</option>
+                        <option value="Viola">🎻 Viola</option>
+                        <option value="Violino 1">🎻 Violino 1</option>
+                        <option value="Violino 2">🎻 Violino 2</option>
+                        <option value="Violoncelo">🎻 Violoncelo</option>
+                    </select>
+                </div>
+                <div class="divider"></div>
+                <button class="primary full-width" onclick="startApp()" style="margin-top: 2rem;">Começar a Treinar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- SELECT MUSIC SCREEN -->
+    <div id="selectMusicScreen" class="screen">
+        <div class="container">
+            <div class="header">
+                <h1>Bem-vindo, <span id="displayName"></span>!</h1>
+                <p><span id="displayInstr"></span> • Orquestra Adventista de Jequié</p>
+            </div>
+            <h2 style="font-size: 18px; font-weight: 400; margin-bottom: 2rem; color: var(--primary);">Escolha a Música para Treinar</h2>
+            <div class="info-box">
+                <p>🎧 Você vai ouvir trechos REAIS de sua partitura nesta música e precisará identificar as figuras rítmicas!</p>
+            </div>
+            <div id="songsList"></div>
+            <button class="full-width" onclick="goBack('welcome')" style="margin-top: 2rem;">← Voltar</button>
+        </div>
+    </div>
+
+    <!-- EXERCISE SCREEN -->
+    <div id="exerciseScreen" class="screen">
+        <div class="container">
+            <div class="top-bar">
+                <div>
+                    <h1 id="gameTitleTop">Treino Auditivo</h1>
+                    <p id="songDisplay"></p>
+                </div>
+                <button onclick="resetGame()" style="padding: 0.75rem 1.25rem; font-size: 12px;">Sair</button>
+            </div>
+            <div class="progress"><div id="progressFill" style="width: 0%;"></div></div>
+            <div style="display: flex; justify-content: space-between; font-size: 13px; color: var(--primary); opacity: 0.7; margin-bottom: 2rem;">
+                <span id="exerciseNum">Exercício 1</span>
+                <span>Score: <span id="scoreSpan" style="font-weight: 600; color: var(--gold);">0</span></span>
+            </div>
+
+            <!-- Visualização rítmica -->
+            <div class="staff-visualization">
+                <div class="staff-title" id="staffTitle">Visualização da Partitura</div>
+                <div class="rhythm-visual" id="rhythmVisual"></div>
+            </div>
+
+            <!-- Player de áudio -->
+            <div class="audio-player">
+                <div style="font-size: 12px; color: var(--primary); opacity: 0.7; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 1px;">
+                    🎧 Ouça o trecho:
+                </div>
+                <button class="play-button" id="playButton" onclick="playAudio()">▶ TOCAR</button>
+                <div style="font-size: 12px; color: var(--primary); opacity: 0.6;">Clique para ouvir o trecho</div>
+            </div>
+
+            <!-- Pergunta -->
+            <div class="card">
+                <div class="question" id="questionText"></div>
+                <div id="optionsContainer"></div>
+                <div id="feedback" style="margin-top: 1.5rem; padding: 1.25rem; border-radius: 4px; display: none; font-weight: 600;"></div>
+            </div>
+            <button id="nextBtn" class="primary full-width hidden" onclick="nextExercise()">Próximo Exercício</button>
+        </div>
+    </div>
+
+    <!-- RESULTS SCREEN -->
+    <div id="resultsScreen" class="screen">
+        <div class="container" style="display: flex; flex-direction: column; justify-content: center; min-height: 100vh;">
+            <div class="header">
+                <h1>🏆 Excelente Trabalho!</h1>
+                <p>Você completou o treino</p>
+            </div>
+            <div class="card">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <div style="font-size: 12px; color: var(--primary); opacity: 0.7; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.5rem;">Sua Pontuação Final</div>
+                    <div style="font-size: 48px; font-weight: 600; color: var(--gold);" id="finalScore">0</div>
+                    <div style="font-size: 14px; color: var(--primary); margin-top: 1rem; opacity: 0.7;" id="finalInfo"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3 style="font-size: 16px; font-weight: 400; margin-bottom: 1.5rem; color: var(--primary);">🎓 Parabéns! 
+                    <br><span style="font-size: 14px;">Você está aprendendo a conectar leitura e som musical!</span>
+                </h3>
+            </div>
+            <button class="primary full-width" onclick="playAgain()" style="margin-bottom: 1rem;">Treinar Novamente</button>
+            <button class="full-width" onclick="goBack('selectMusic')">Voltar ao Menu</button>
+        </div>
+    </div>
+
+    <script>
+        const SONGS = ['Armageddon', 'Castelo Forte', 'Fairest Lord Jesus', 'The Holy City', 'O Lírio Ressurgiu'];
+        const INSTRUMENTS = ['Flauta', 'Clarinete', 'Sax Alto', 'Sax Tenor', 'Trompete', 'Viola', 'Violino 1', 'Violino 2', 'Violoncelo'];
+        
+        const figureInfo = {
+            'whole': { name: 'Semibreve', duration: 4, symbol: '𝅝' },
+            'half': { name: 'Mínima', duration: 2, symbol: '𝅗𝅥' },
+            'quarter': { name: 'Semínima', duration: 1, symbol: '♩' },
+            'eighth': { name: 'Colcheia', duration: 0.5, symbol: '♪' },
+            'sixteenth': { name: 'Semicolcheia', duration: 0.25, symbol: '𝅘𝅥𝅮' }
+        };
+
+        let audioContext = null;
+        let exercisesData = null;
+        let state = {
+            playerName: localStorage.getItem('playerName') || '',
+            instrument: localStorage.getItem('instrument') || '',
+            song: null,
+            score: 0,
+            exercise: 0,
+            answered: false,
+            selectedAnswer: null,
+            attempts: 0,
+            rankings: JSON.parse(localStorage.getItem('rankings')) || {},
+            currentExercises: [],
+            isPlayingAudio: false
+        };
+
+        // Sintetizar áudio das figuras rítmicas
+        function synthesizeRhythm(figures, bpm = 120) {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+
+            const beatDuration = 60 / bpm;
+            const ctx = audioContext;
+            let currentTime = ctx.currentTime;
+
+            figures.forEach((fig, idx) => {
+                const duration = figureInfo[fig].duration * beatDuration;
+                
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                
+                // Frequências diferentes por instrumento
+                const freq = 440 + (idx * 50); // Varia a frequência para cada nota
+                osc.frequency.value = freq;
+                osc.type = 'sine';
+                
+                gain.gain.setValueAtTime(0.3, currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, currentTime + duration * 0.9);
+                
+                osc.start(currentTime);
+                osc.stop(currentTime + duration * 0.95);
+                
+                currentTime += duration;
+            });
+
+            return currentTime - ctx.currentTime;
+        }
+
+        function playAudio() {
+            if (state.isPlayingAudio) return;
+            
+            state.isPlayingAudio = true;
+            const btn = document.getElementById('playButton');
+            btn.disabled = true;
+            btn.textContent = '⏸ TOCANDO...';
+            
+            const figures = state.currentExercises[state.exercise].figures;
+            const duration = synthesizeRhythm(figures, 120);
+            
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = '▶ TOCAR NOVAMENTE';
+                state.isPlayingAudio = false;
+            }, duration * 1000 + 500);
+        }
+
+        function generateExercises(song, instrument) {
+            if (!exercisesData) return [];
+
+            const songExercises = exercisesData[song];
+            if (!songExercises || !songExercises[instrument]) return [];
+
+            return songExercises[instrument].map((ex, idx) => {
+                // Gerar figuras para tocar
+                const figures = ex.correct_pattern || [ex.correct_figure, ex.correct_figure];
+                
+                // Gerar opções de resposta
+                const allFigures = Object.keys(figureInfo);
+                let options = [figures[0]];
+                
+                // Adicionar 3 opções incorretas
+                const wrongOptions = allFigures.filter(f => f !== figures[0]);
+                wrongOptions.sort(() => Math.random() - 0.5);
+                options = options.concat(wrongOptions.slice(0, 3));
+                
+                // Embaralhar
+                options.sort(() => Math.random() - 0.5);
+                
+                return {
+                    ...ex,
+                    figures: figures,
+                    options: options,
+                    correct_index: options.indexOf(figures[0])
+                };
+            });
+        }
+
+        function startApp() {
+            const name = document.getElementById('playerName').value.trim();
+            const instr = document.getElementById('instrument').value;
+            if (!name || !instr) return;
+            state.playerName = name;
+            state.instrument = instr;
+            localStorage.setItem('playerName', name);
+            localStorage.setItem('instrument', instr);
+            showScreen('selectMusic');
+            renderSongSelection();
+        }
+
+        function renderSongSelection() {
+            document.getElementById('displayName').textContent = state.playerName;
+            document.getElementById('displayInstr').textContent = state.instrument;
+            const list = document.getElementById('songsList');
+            list.innerHTML = SONGS.map(s => `
+                <button class="card" style="text-align: left; display: flex; justify-content: space-between;" onclick="startExercise('${s}')">
+                    <span>${s}</span>
+                    <span style="color: var(--gold);">→</span>
+                </button>
+            `).join('');
+        }
+
+        function startExercise(s) {
+            state.song = s;
+            state.exercise = 0;
+            state.score = 0;
+            state.answered = false;
+            state.attempts = 0;
+            state.currentExercises = generateExercises(s, state.instrument);
+            
+            if (state.currentExercises.length === 0) {
+                alert('Sem exercícios disponíveis para esta combinação');
+                return;
+            }
+            
+            showScreen('exercise');
+            updateScreen();
+        }
+
+        function updateScreen() {
+            if (state.currentExercises.length === 0) return;
+            const ex = state.currentExercises[state.exercise];
+            
+            document.getElementById('gameTitleTop').textContent = 'Treino Auditivo';
+            document.getElementById('songDisplay').textContent = `${state.instrument} • ${state.song}`;
+            document.getElementById('exerciseNum').textContent = `Exercício ${state.exercise + 1} de ${state.currentExercises.length}`;
+            document.getElementById('scoreSpan').textContent = state.score;
+            
+            const progress = ((state.exercise + 1) / state.currentExercises.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+            
+            // Visualizar o padrão rítmico
+            const rhythmVisual = document.getElementById('rhythmVisual');
+            rhythmVisual.innerHTML = ex.figures.map(fig => 
+                `<div class="note-block">${figureInfo[fig].symbol} ${figureInfo[fig].name}</div>`
+            ).join('');
+            
+            document.getElementById('questionText').textContent = `🎵 QUAL é a primeira figura que você OUVIU tocar?`;
+            
+            const opts = document.getElementById('optionsContainer');
+            opts.innerHTML = ex.options.map((opt, i) => `
+                <button class="option" onclick="answerExercise(${i})" id="opt-${i}">
+                    ${figureInfo[opt].symbol} ${figureInfo[opt].name}
+                </button>
+            `).join('');
+            
+            document.getElementById('nextBtn').classList.add('hidden');
+            document.getElementById('feedback').style.display = 'none';
+            
+            // Tocar automaticamente ao aparecer
+            setTimeout(() => playAudio(), 500);
+        }
+
+        function answerExercise(i) {
+            if (state.answered) return;
+            const ex = state.currentExercises[state.exercise];
+            const correct = i === ex.correct_index;
+            state.selectedAnswer = i;
+            state.answered = true;
+            state.attempts++;
+
+            document.getElementById(`opt-${i}`).classList.add(correct ? 'correct' : 'wrong');
+            if (i !== ex.correct_index) {
+                document.getElementById(`opt-${ex.correct_index}`).classList.add('correct');
+            }
+
+            const feedback = document.getElementById('feedback');
+            feedback.style.display = 'block';
+            if (correct) {
+                let pts = state.attempts === 1 ? 100 : (state.attempts === 2 ? 50 : 0);
+                pts += 5;
+                state.score += pts;
+                feedback.style.background = '#e8f5e9';
+                feedback.style.color = '#2e7d32';
+                feedback.textContent = `✓ Correto! +${pts}pts\n\nVocê identificou corretamente: ${figureInfo[ex.figures[0]].name}`;
+            } else {
+                state.score = Math.max(0, state.score - 10);
+                feedback.style.background = '#ffebee';
+                feedback.style.color = '#c62828';
+                feedback.textContent = `✗ Errado! -10pts\n\nA resposta correta era: ${figureInfo[ex.figures[0]].name}\n\nClique em "TOCAR NOVAMENTE" para escutar de novo!`;
+            }
+
+            document.getElementById('scoreSpan').textContent = state.score;
+            document.getElementById('nextBtn').classList.remove('hidden');
+        }
+
+        function nextExercise() {
+            if (state.exercise < state.currentExercises.length - 1) {
+                state.exercise++;
+                state.answered = false;
+                state.selectedAnswer = null;
+                state.attempts = 0;
+                updateScreen();
+            } else {
+                finishExercises();
+            }
+        }
+
+        function finishExercises() {
+            showScreen('results');
+            document.getElementById('finalScore').textContent = state.score;
+            document.getElementById('finalInfo').textContent = `${state.instrument} • ${state.song}`;
+        }
+
+        function playAgain() {
+            state.exercise = 0;
+            state.score = 0;
+            state.answered = false;
+            state.attempts = 0;
+            showScreen('exercise');
+            updateScreen();
+        }
+
+        function resetGame() {
+            showScreen('selectMusic');
+        }
+
+        function goBack(s) {
+            showScreen(s);
+        }
+
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(id + 'Screen').classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Carregar dados
+        async function loadExercises() {
+            try {
+                const response = await fetch('exercicios_auditivos.json');
+                exercisesData = await response.json();
+                console.log('✅ Exercícios carregados');
+            } catch (e) {
+                console.warn('⚠️ Não foi possível carregar exercícios');
+            }
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', loadExercises);
+        if (state.playerName && state.instrument) {
+            showScreen('selectMusic');
+            renderSongSelection();
+        }
+    </script>
+</body>
+</html>
